@@ -1,0 +1,37 @@
+# Secrets
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Node / frontend build
+frontend/node_modules/
+frontend/dist/
+
+# Runtime artifacts (do not commit)
+uploads/**/*
+!uploads/.gitkeep
+results/**/*
+!results/.gitkeep
+
+# Legacy SQLite leftovers (obsolete for Postgres migration)
+*.db
+user_dbs/
+
+# Logs / IDE
+*.log
+.vscode/
+.idea/
