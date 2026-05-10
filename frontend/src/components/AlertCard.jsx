@@ -10,8 +10,9 @@ function fmt(sec) {
 
 export default function AlertCard({ det, onDelete, onClick, showSource }) {
   const conf = det.confidence
+  const baseThumb = det.thumbnail ? api.absUrl(det.thumbnail) : ''
   const thumbUrl = det.thumbnail
-    ? `${det.thumbnail}${det.thumbnail.includes('?') ? '&' : '?'}token=${encodeURIComponent(api.getToken() || '')}`
+    ? `${baseThumb}${baseThumb.includes('?') ? '&' : '?'}token=${encodeURIComponent(api.getToken() || '')}`
     : ''
 
   async function handleDelete(e) {

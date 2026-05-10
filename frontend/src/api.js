@@ -1,4 +1,6 @@
-const BASE = ''
+const DEFAULT_API_BASE = 'https://vision-gaurd.onrender.com'
+const rawBase = (import.meta.env.VITE_API_URL || '').trim()
+const BASE = (rawBase || DEFAULT_API_BASE).replace(/\/+$/, '')
 const TOKEN_KEY = 'vg_auth_token'
 
 function getToken() {
@@ -58,6 +60,13 @@ export async function uploadVideo(file) {
   return r.json()
 }
 
+function toAbsoluteUrl(path) {
+  if (!path) return path
+  if (/^https?:\/\//i.test(path)) return path
+  if (path.startsWith('/')) return `${BASE}${path}`
+  return `${BASE}/${path}`
+}
+
 async function auth(path, payload) {
   const res = await apiPost(path, payload)
   if (res.token) setToken(res.token)
@@ -88,4 +97,5 @@ export const api = {
   deleteSession:  (id) => apiDelete(`/api/history/${id}`),
   alerts:         () => apiGet('/api/alerts'),
   deleteAlert:    (id) => apiDelete(`/api/alerts/${id}`),
+  absUrl:         toAbsoluteUrl,
 }
