@@ -14,11 +14,12 @@ load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"))
 from backend.main import app
 
 if __name__ == "__main__":
+    port = int(os.getenv("PORT", "8000"))
     print("=" * 55)
     print("  🛡  VisionGuard React — AI Threat Detection")
     print("=" * 55)
-    print("  → API server:   http://localhost:8000")
+    print(f"  → API server:   http://localhost:{port}")
     print("  → React dev:    http://localhost:3000  (npm run dev)")
-    print("  → Production:   http://localhost:8000  (after npm run build)")
+    print(f"  → Production:   http://localhost:{port}  (after npm run build)")
     print("=" * 55)
-    uvicorn.run(app, host="0.0.0.0", port=8000, reload=False)
+    uvicorn.run(app, host="0.0.0.0", port=port, reload=False)
